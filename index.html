@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Studio — Permanente Make-up, Elevated To Art</title>
+<meta name="description" content="Elite Permanente Make-up Studio in Sint-Gillis-Waas. Nano Hairstrokes, Powder Brows, Eyeliner, Frozen Lips. 10 jaar expertise. Boek jouw intake.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===================== RESET & BASE ===================== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  background: #F9F5EF;
+  color: #2C1F14;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ===================== CSS VARIABLES ===================== */
+:root {
+  --ivory: #F9F5EF;
+  --warm-white: #FDF9F4;
+  --gold: #B8935A;
+  --gold-light: #D4AE78;
+  --gold-pale: #E8D5B7;
+  --espresso: #2C1F14;
+  --brown-mid: #5C3D2E;
+  --nude: #C4A882;
+  --nude-light: #E2CEBB;
+  --champagne: #F0E6D3;
+  --shadow-gold: rgba(184,147,90,0.15);
+  --shadow-deep: rgba(44,31,20,0.12);
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Jost', sans-serif;
+  --transition: 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-fast: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ===================== CUSTOM CURSOR ===================== */
+.cursor {
+  position: fixed; top: 0; left: 0; z-index: 9999;
+  pointer-events: none; mix-blend-mode: multiply;
+}
+.cursor-dot {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease;
+}
+.cursor-ring {
+  position: fixed; top: 0; left: 0;
+  width: 36px; height: 36px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), width 0.3s, height 0.3s, opacity 0.3s;
+  pointer-events: none; z-index: 9998;
+}
+.cursor-ring.hovering { width: 56px; height: 56px; opacity: 0.6; }
+body:hover .cursor-dot, body:hover .cursor-ring { opacity: 1; }
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--ivory); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ===================== NAVIGATION ===================== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 28px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: var(--transition);
+}
+.nav.scrolled {
+  background: rgba(249,245,239,0.95);
+  backdrop-filter: blur(20px);
+  padding: 18px 60px;
+  box-shadow: 0 1px 0 rgba(184,147,90,0.2);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--espresso);
+  text-decoration: none;
+  z-index: 1001;
+}
+.nav-logo span { color: var(--gold); }
+.nav-links {
+  display: flex; gap: 36px; list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--espresso);
+  text-decoration: none;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -3px; left: 0; width: 0; height: 1px;
+  background: var(--gold);
+  transition: width var(--transition-fast);
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--warm-white);
+  background: var(--espresso);
+  padding: 12px 28px;
+  text-decoration: none;
+  transition: var(--transition-fast);
+  border: 1px solid var(--espresso);
+}
+.nav-cta:hover { background: var(--gold); border-color: var(--gold); }
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; gap: 6px;
+  cursor: none; z-index: 1001; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 28px; height: 1px;
+  background: var(--espresso);
+  transition: var(--transition-fast);
+  transform-origin: center;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu overlay */
+.menu-overlay {
+  position: fixed; inset: 0; z-index: 999;
+  background: var(--espresso);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.menu-overlay.open { opacity: 1; pointer-events: all; }
+.menu-overlay-links {
+  list-style: none; text-align: center;
+  display: flex; flex-direction: column; gap: 32px;
+}
+.menu-overlay-links a {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 300;
+  color: var(--nude-light);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  display: block;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: color var(--transition-fast), transform 0.5s ease, opacity 0.5s ease;
+}
+.menu-overlay.open .menu-overlay-links a {
+  transform: translateY(0); opacity: 1;
+}
+.menu-overlay-links a:hover { color: var(--gold); }
+.menu-overlay-links li:nth-child(1) a { transition-delay: 0.05s; }
+.menu-overlay-links li:nth-child(2) a { transition-delay: 0.1s; }
+.menu-overlay-links li:nth-child(3) a { transition-delay: 0.15s; }
+.menu-overlay-links li:nth-child(4) a { transition-delay: 0.2s; }
+.menu-overlay-links li:nth-child(5) a { transition-delay: 0.25s; }
+.menu-overlay-links li:nth-child(6) a { transition-delay: 0.3s; }
+.menu-overlay-links li:nth-child(7) a { transition-delay: 0.35s; }
+.menu-overlay-links li:nth-child(8) a { transition-delay: 0.4s; }
+.menu-overlay-links li:nth-child(9) a { transition-delay: 0.45s; }
+.menu-overlay-links li:nth-child(10) a { transition-delay: 0.5s; }
+.menu-phone {
+  position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%);
+  font-family: var(--font-body);
+  font-size: 13px; letter-spacing: 0.2em; color: var(--nude);
+  text-decoration: none;
+}
+
+/* ===================== HERO ===================== */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  position: relative; overflow: hidden;
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 160px 60px 100px;
+  position: relative; z-index: 2;
+}
+.hero-eyebrow {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 16px;
+}
+.hero-eyebrow::before {
+  content: ''; display: block;
+  width: 40px; height: 1px; background: var(--gold);
+}
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 5.5vw, 88px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--espresso);
+  letter-spacing: -0.01em;
+  margin-bottom: 36px;
+}
+.hero-headline em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-sub {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--brown-mid);
+  max-width: 380px;
+  margin-bottom: 52px;
+}
+.hero-btns {
+  display: flex; gap: 16px; flex-wrap: wrap;
+}
+.btn-primary {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 16px 36px;
+  background: var(--espresso);
+  color: var(--warm-white);
+  border: 1px solid var(--espresso);
+  transition: var(--transition-fast);
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--gold); border-color: var(--gold); }
+.btn-ghost {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 16px 36px;
+  background: transparent;
+  color: var(--espresso);
+  border: 1px solid var(--espresso);
+  transition: var(--transition-fast);
+  display: inline-block;
+}
+.btn-ghost:hover { background: var(--espresso); color: var(--warm-white); }
+.hero-phone {
+  position: absolute; bottom: 100px; right: 60px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  z-index: 2;
+}
+.hero-right {
+  position: relative; overflow: hidden;
+}
+.hero-visual {
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, #E8D5B7 0%, #C4A882 30%, #D4AE78 55%, #B8935A 75%, #5C3D2E 100%);
+  position: relative;
+}
+.hero-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 40%, rgba(255,245,230,0.4) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 80%, rgba(92,61,46,0.3) 0%, transparent 50%);
+}
+.hero-visual::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(249,245,239,0.4) 0%, transparent 30%);
+}
+.hero-label {
+  position: absolute; bottom: 40px; left: 40px; z-index: 3;
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  background: rgba(44,31,20,0.3);
+  backdrop-filter: blur(10px);
+  padding: 8px 16px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 60px; z-index: 3;
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--nude);
+}
+.scroll-line {
+  width: 40px; height: 1px;
+  background: var(--gold);
+  animation: scrollPulse 2s infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.5; width: 40px; }
+  50% { opacity: 1; width: 60px; }
+}
+.hero-number {
+  position: absolute; top: 180px; right: 60px;
+  font-family: var(--font-display);
+  font-size: 180px;
+  font-weight: 300;
+  color: rgba(184,147,90,0.08);
+  line-height: 1;
+  pointer-events: none; z-index: 1;
+}
+
+/* ===================== SECTION COMMON ===================== */
+section { padding: 120px 60px; }
+.section-eyebrow {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+.section-eyebrow::before {
+  content: ''; display: block; width: 30px; height: 1px; background: var(--gold);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 68px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--espresso);
+  letter-spacing: -0.01em;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===================== FOUNDER SECTION ===================== */
+.founder {
+  background: var(--espresso);
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 85vh;
+  overflow: hidden;
+}
+.founder-visual {
+  background: linear-gradient(160deg, #3D2B1F 0%, #5C3D2E 40%, #B8935A 70%, #D4AE78 100%);
+  position: relative;
+  overflow: hidden;
+}
+.founder-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 60% 30%, rgba(212,174,120,0.3) 0%, transparent 60%),
+              radial-gradient(ellipse at 20% 80%, rgba(44,31,20,0.5) 0%, transparent 50%);
+}
+.founder-visual-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(to top, var(--espresso) 0%, transparent 100%);
+}
+.founder-quote-visual {
+  position: absolute;
+  bottom: 60px; left: 50%; transform: translateX(-50%);
+  text-align: center;
+  width: 80%;
+}
+.founder-quote-visual p {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-style: italic;
+  color: var(--gold-pale);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+.founder-content {
+  padding: 100px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.founder-eyebrow {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+.founder-eyebrow::before {
+  content: ''; display: block; width: 30px; height: 1px; background: var(--gold);
+}
+.founder-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4vw, 72px);
+  font-weight: 300;
+  color: var(--ivory);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+}
+.founder-title em { font-style: italic; color: var(--gold); }
+.founder-subtitle {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--nude);
+  margin-bottom: 40px;
+}
+.founder-body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--nude-light);
+  margin-bottom: 40px;
+  max-width: 440px;
+}
+.founder-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 52px;
+}
+.stat {
+  border-top: 1px solid rgba(184,147,90,0.3);
+  padding-top: 20px;
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--nude);
+}
+
+/* ===================== TREATMENTS ===================== */
+.treatments {
+  background: var(--ivory);
+  padding-bottom: 0;
+}
+.treatments-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 80px;
+}
+.treatments-intro {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--brown-mid);
+  max-width: 360px;
+}
+.treatments-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 2px;
+}
+.treatment-card {
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+  min-height: 480px;
+}
+.treatment-card:nth-child(1) { grid-row: span 2; }
+.treatment-card:nth-child(2),
+.treatment-card:nth-child(3) { min-height: 240px; }
+.treatment-card:nth-child(4),
+.treatment-card:nth-child(5),
+.treatment-card:nth-child(6) { min-height: 380px; }
+.treatment-visual {
+  width: 100%; height: 100%;
+  position: absolute; inset: 0;
+  transition: transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.treatment-card:hover .treatment-visual { transform: scale(1.06); }
+.tc-1 .treatment-visual { background: linear-gradient(145deg, #C4A882 0%, #8B6B4A 35%, #5C3D2E 70%, #2C1F14 100%); }
+.tc-2 .treatment-visual { background: linear-gradient(145deg, #E8D5B7 0%, #D4AE78 50%, #B8935A 100%); }
+.tc-3 .treatment-visual { background: linear-gradient(145deg, #F0E6D3 0%, #C4A882 60%, #8B6B4A 100%); }
+.tc-4 .treatment-visual { background: linear-gradient(145deg, #2C1F14 0%, #5C3D2E 40%, #8B6B4A 100%); }
+.tc-5 .treatment-visual { background: linear-gradient(145deg, #B8935A 0%, #E8D5B7 50%, #F9F5EF 100%); }
+.tc-6 .treatment-visual { background: linear-gradient(145deg, #5C3D2E 0%, #8B6B4A 35%, #D4AE78 70%, #F0E6D3 100%); }
+.treatment-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 40% 30%, rgba(255,245,230,0.25) 0%, transparent 60%);
+}
+.treatment-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(44,31,20,0.85) 0%, rgba(44,31,20,0.2) 50%, transparent 100%);
+  transition: opacity var(--transition);
+}
+.treatment-card:hover .treatment-overlay {
+  background: linear-gradient(to top, rgba(44,31,20,0.95) 0%, rgba(44,31,20,0.5) 60%, rgba(44,31,20,0.1) 100%);
+}
+.treatment-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 40px;
+  z-index: 2;
+}
+.treatment-tag {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.treatment-name {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.5vw, 38px);
+  font-weight: 300;
+  color: var(--warm-white);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.treatment-desc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(253,249,244,0.75);
+  max-width: 320px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease 0.1s, transform 0.5s ease 0.1s;
+}
+.treatment-card:hover .treatment-desc { opacity: 1; transform: translateY(0); }
+.treatment-discover {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 20px;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.5s ease 0.2s, transform 0.5s ease 0.2s;
+}
+.treatment-card:hover .treatment-discover { opacity: 1; transform: translateY(0); }
+.treatment-discover::after {
+  content: ''; display: block;
+  width: 30px; height: 1px; background: var(--gold);
+  transition: width var(--transition-fast);
+}
+.treatment-card:hover .treatment-discover::after { width: 50px; }
+.signature-badge {
+  position: absolute; top: 24px; right: 24px; z-index: 3;
+  font-family: var(--font-body);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--espresso);
+  background: var(--gold);
+  padding: 7px 14px;
+}
+
+/* ===================== TREATMENT DETAIL CARDS ===================== */
+.tx-list { display: flex; flex-direction: column; gap: 3px; }
+.tx-card {
+  display: grid; grid-template-columns: 400px 1fr;
+  min-height: 560px; background: var(--warm-white);
+  overflow: hidden; transition: box-shadow var(--transition);
+}
+.tx-card:hover { box-shadow: 0 24px 80px rgba(44,31,20,0.1); z-index: 2; position: relative; }
+.tx-card-alt { grid-template-columns: 1fr 400px; }
+.tx-card-alt .tx-visual { order: 2; }
+.tx-card-alt .tx-body { order: 1; }
+.tx-card-dark { background: var(--espresso); }
+.tx-visual { position: relative; overflow: hidden; min-height: 380px; }
+.tx-vis-inner {
+  position: absolute; inset: 0;
+  transition: transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.tx-card:hover .tx-vis-inner { transform: scale(1.04); }
+.tc-1 .tx-vis-inner { background: linear-gradient(145deg, #C4A882 0%, #8B6B4A 35%, #5C3D2E 70%, #2C1F14 100%); }
+.tc-2 .tx-vis-inner { background: linear-gradient(145deg, #E8D5B7 0%, #D4AE78 50%, #B8935A 100%); }
+.tc-3 .tx-vis-inner { background: linear-gradient(145deg, #F0E6D3 0%, #C4A882 60%, #8B6B4A 100%); }
+.tc-4 .tx-vis-inner { background: linear-gradient(145deg, #2C1F14 0%, #5C3D2E 40%, #8B6B4A 100%); }
+.tc-5 .tx-vis-inner { background: linear-gradient(145deg, #B8935A 0%, #E8D5B7 50%, #F9F5EF 100%); }
+.tc-6 .tx-vis-inner { background: linear-gradient(145deg, #5C3D2E 0%, #8B6B4A 35%, #D4AE78 70%, #F0E6D3 100%); }
+.tx-vis-inner::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 35% 35%, rgba(255,245,230,0.3) 0%, transparent 55%);
+}
+.tx-badge {
+  position: absolute; top: 28px; left: 28px;
+  font-family: var(--font-body); font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--espresso); background: var(--gold); padding: 7px 14px; z-index: 2;
+}
+.tx-price-pill {
+  position: absolute; bottom: 28px; left: 28px;
+  font-family: var(--font-display); font-size: 32px; font-weight: 300;
+  color: var(--warm-white); z-index: 2; text-shadow: 0 2px 20px rgba(44,31,20,0.4);
+}
+.tx-body { padding: 52px 56px; display: flex; flex-direction: column; justify-content: center; }
+.tx-body-dark { background: var(--espresso); }
+.tx-eyebrow {
+  font-family: var(--font-body); font-size: 10px; font-weight: 400;
+  letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+}
+.tx-title {
+  font-family: var(--font-display); font-size: clamp(30px, 3vw, 48px); font-weight: 300;
+  line-height: 1.05; color: var(--espresso); letter-spacing: -0.01em; margin-bottom: 12px;
+}
+.tx-tagline {
+  font-family: var(--font-display); font-size: 17px; font-style: italic;
+  color: var(--brown-mid); line-height: 1.5;
+}
+.tx-divider { width: 40px; height: 1px; background: linear-gradient(to right, var(--gold), var(--gold-light)); margin: 26px 0; }
+.tx-what-label {
+  font-family: var(--font-body); font-size: 10px; font-weight: 500;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; margin-top: 18px;
+}
+.tx-what {
+  font-family: var(--font-body); font-size: 13.5px; font-weight: 300;
+  line-height: 1.85; color: var(--brown-mid); margin-bottom: 20px;
+}
+.tx-steps { display: flex; flex-direction: column; margin-bottom: 24px; }
+.tx-step {
+  display: flex; gap: 18px; align-items: flex-start;
+  padding: 12px 0; border-bottom: 1px solid rgba(184,147,90,0.12);
+}
+.tx-step:last-child { border-bottom: none; }
+.tx-step-num {
+  font-family: var(--font-display); font-size: 16px; font-weight: 300;
+  color: var(--gold-pale); line-height: 1; min-width: 26px; padding-top: 2px;
+  border-top: 1px solid rgba(184,147,90,0.25);
+}
+.tx-step-text { font-family: var(--font-body); font-size: 13px; font-weight: 300; line-height: 1.75; color: var(--brown-mid); }
+.tx-step-text strong { color: var(--espresso); font-weight: 500; }
+.tx-info-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(184,147,90,0.1); margin-bottom: 20px; }
+.tx-info-item { background: var(--warm-white); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.tx-card-dark .tx-info-item { background: rgba(255,255,255,0.05); }
+.tx-info-label { font-family: var(--font-body); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--nude); }
+.tx-info-val { font-family: var(--font-display); font-size: 18px; font-weight: 300; color: var(--espresso); }
+.tx-ideal {
+  font-family: var(--font-body); font-size: 12px; font-weight: 300; line-height: 1.7; color: var(--brown-mid);
+  background: var(--champagne); padding: 14px 18px; border-left: 2px solid var(--gold); margin-bottom: 28px;
+}
+.tx-ideal-label { font-weight: 500; color: var(--gold); text-transform: uppercase; font-size: 10px; letter-spacing: 0.15em; margin-right: 6px; }
+.tx-cta {
+  font-family: var(--font-body); font-size: 11px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase;
+  text-decoration: none; padding: 15px 32px; background: var(--espresso); color: var(--warm-white);
+  border: 1px solid var(--espresso); transition: var(--transition-fast); display: inline-block; align-self: flex-start;
+}
+.tx-cta:hover { background: var(--gold); border-color: var(--gold); color: var(--espresso); }
+.tx-cta-gold { background: var(--gold); color: var(--espresso); border-color: var(--gold); }
+.tx-cta-gold:hover { background: transparent; color: var(--gold); }
+@media (max-width: 1100px) {
+  .tx-card, .tx-card-alt { grid-template-columns: 1fr; }
+  .tx-card-alt .tx-visual, .tx-card-alt .tx-body { order: 0; }
+  .tx-visual { min-height: 260px; }
+  .tx-info-row { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 768px) {
+  .tx-body { padding: 32px 24px; }
+}
+
+/* ===================== WHY ELITE ===================== */
+.why {
+  background: var(--champagne);
+  text-align: center;
+}
+.why .section-eyebrow { justify-content: center; }
+.why .section-eyebrow::before { display: none; }
+.why .section-title { margin-bottom: 80px; }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.why-card {
+  background: var(--warm-white);
+  padding: 60px 40px;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+.why-card:hover { background: var(--espresso); }
+.why-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--gold), var(--gold-light));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--transition);
+}
+.why-card:hover::before { transform: scaleX(1); }
+.why-icon {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 300;
+  color: var(--gold-pale);
+  line-height: 1;
+  margin-bottom: 32px;
+  transition: color var(--transition);
+}
+.why-card:hover .why-icon { color: rgba(212,174,120,0.4); }
+.why-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--espresso);
+  margin-bottom: 16px;
+  letter-spacing: 0.01em;
+  transition: color var(--transition);
+}
+.why-card:hover .why-title { color: var(--ivory); }
+.why-body {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--brown-mid);
+  transition: color var(--transition);
+}
+.why-card:hover .why-body { color: var(--nude-light); }
+
+/* ===================== GALLERY ===================== */
+.gallery { background: var(--warm-white); }
+.gallery-header { margin-bottom: 60px; }
+.gallery-filters {
+  display: flex; gap: 8px; margin-top: 40px;
+}
+.filter-btn {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  border: 1px solid rgba(44,31,20,0.2);
+  background: transparent;
+  color: var(--espresso);
+  cursor: none;
+  transition: var(--transition-fast);
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--espresso);
+  color: var(--warm-white);
+  border-color: var(--espresso);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+}
+.gallery-item:nth-child(3n+1) { grid-column: span 2; }
+.gallery-visual {
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+}
+.gallery-item:nth-child(3n+1) .gallery-visual { aspect-ratio: 2/1.2; }
+.gallery-bg {
+  width: 100%; height: 100%;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: absolute; inset: 0;
+}
+.gallery-item:hover .gallery-bg { transform: scale(1.08); }
+.gb-1 { background: linear-gradient(135deg, #E8D5B7 0%, #C4A882 40%, #8B6B4A 100%); }
+.gb-2 { background: linear-gradient(135deg, #F0E6D3 0%, #D4AE78 60%, #B8935A 100%); }
+.gb-3 { background: linear-gradient(135deg, #2C1F14 0%, #5C3D2E 50%, #8B6B4A 100%); }
+.gb-4 { background: linear-gradient(135deg, #C4A882 0%, #F0E6D3 50%, #E8D5B7 100%); }
+.gb-5 { background: linear-gradient(135deg, #B8935A 0%, #5C3D2E 60%, #2C1F14 100%); }
+.gb-6 { background: linear-gradient(135deg, #E2CEBB 0%, #B8935A 40%, #5C3D2E 100%); }
+.gb-7 { background: linear-gradient(135deg, #5C3D2E 0%, #D4AE78 50%, #F0E6D3 100%); }
+.gallery-hover-info {
+  position: absolute; inset: 0;
+  background: rgba(44,31,20,0.7);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity var(--transition-fast);
+}
+.gallery-item:hover .gallery-hover-info { opacity: 1; }
+.gallery-hover-info p {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--ivory);
+  letter-spacing: 0.05em;
+}
+.gallery-hover-info span {
+  font-family: var(--font-body);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 8px;
+}
+
+/* ===================== PRICING ===================== */
+.pricing { background: var(--espresso); }
+.pricing .section-eyebrow { color: var(--gold); }
+.pricing .section-title { color: var(--ivory); margin-bottom: 80px; }
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.price-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(184,147,90,0.15);
+  padding: 52px 40px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+.price-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(184,147,90,0.08) 0%, transparent 60%);
+  opacity: 0; transition: opacity var(--transition);
+}
+.price-card:hover::before { opacity: 1; }
+.price-card:hover { border-color: rgba(184,147,90,0.4); }
+.price-cat {
+  font-family: var(--font-body);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(184,147,90,0.2);
+}
+.price-item {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.price-item:last-child { border-bottom: none; }
+.price-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--nude-light);
+  line-height: 1.2;
+}
+.price-value {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 300;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.price-note {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--nude);
+  margin-top: 4px;
+}
+.price-featured {
+  background: linear-gradient(135deg, rgba(184,147,90,0.15) 0%, rgba(184,147,90,0.05) 100%);
+  border-color: rgba(184,147,90,0.4);
+}
+
+/* ===================== REVIEWS ===================== */
+.reviews { background: var(--ivory); overflow: hidden; }
+.reviews-header { margin-bottom: 60px; display: flex; justify-content: space-between; align-items: flex-end; }
+.reviews-rating {
+  display: flex; align-items: center; gap: 16px;
+}
+.rating-num {
+  font-family: var(--font-display);
+  font-size: 72px;
+  font-weight: 300;
+  color: var(--espresso);
+  line-height: 1;
+}
+.rating-stars {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.stars {
+  font-size: 18px;
+  color: var(--gold);
+  letter-spacing: 3px;
+}
+.rating-count {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--nude);
+}
+.reviews-slider {
+  display: flex; gap: 24px;
+  overflow: hidden;
+}
+.reviews-track {
+  display: flex; gap: 24px;
+  animation: reviewSlide 25s linear infinite;
+}
+.reviews-track:hover { animation-play-state: paused; }
+@keyframes reviewSlide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.review-card {
+  flex-shrink: 0;
+  width: 380px;
+  background: var(--warm-white);
+  padding: 48px;
+  border: 1px solid rgba(184,147,90,0.1);
+  position: relative;
+}
+.review-card::before {
+  content: '\201C';
+  position: absolute; top: 24px; left: 40px;
+  font-family: var(--font-display);
+  font-size: 80px;
+  color: var(--gold-pale);
+  line-height: 1;
+  pointer-events: none;
+}
+.review-text {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--espresso);
+  margin-bottom: 28px;
+  padding-top: 28px;
+}
+.review-author {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.review-stars {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+/* ===================== BOOKING CTA ===================== */
+.booking-cta {
+  background: linear-gradient(135deg, #2C1F14 0%, #5C3D2E 30%, #3D2B1F 70%, #2C1F14 100%);
+  padding: 160px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.booking-cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(184,147,90,0.12) 0%, transparent 70%);
+}
+.booking-cta::after {
+  content: 'ELITE';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: 300px;
+  font-weight: 300;
+  color: rgba(184,147,90,0.04);
+  white-space: nowrap;
+  pointer-events: none;
+  line-height: 1;
+}
+.cta-eyebrow {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 32px;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+}
+.cta-eyebrow::before, .cta-eyebrow::after {
+  content: ''; display: block; width: 30px; height: 1px; background: var(--gold);
+}
+.cta-headline {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 120px);
+  font-weight: 300;
+  color: var(--ivory);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  position: relative; z-index: 1;
+}
+.cta-headline em { font-style: italic; color: var(--gold); }
+.cta-sub {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--nude);
+  line-height: 1.8;
+  margin-bottom: 60px;
+  max-width: 420px;
+  margin-left: auto; margin-right: auto;
+  position: relative; z-index: 1;
+}
+.cta-btns {
+  display: flex; gap: 16px; justify-content: center;
+  position: relative; z-index: 1;
+}
+.btn-gold {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 18px 44px;
+  background: var(--gold);
+  color: var(--espresso);
+  border: 1px solid var(--gold);
+  transition: var(--transition-fast);
+  display: inline-block;
+}
+.btn-gold:hover { background: transparent; color: var(--gold); }
+.btn-wa {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 18px 44px;
+  background: transparent;
+  color: var(--nude-light);
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: var(--transition-fast);
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.btn-wa:hover { border-color: var(--gold); color: var(--gold); }
+.wa-icon { font-size: 16px; }
+
+/* ===================== SOCIAL ===================== */
+.social { background: var(--champagne); padding: 80px 60px; }
+.social-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid rgba(184,147,90,0.2);
+  border-bottom: 1px solid rgba(184,147,90,0.2);
+  padding: 60px 0;
+}
+.social-text h3 {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 300;
+  color: var(--espresso);
+  margin-bottom: 8px;
+}
+.social-text p {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--brown-mid);
+}
+.social-handle {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+.social-links {
+  display: flex; gap: 20px;
+}
+.social-link {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--espresso);
+  text-decoration: none;
+  border: 1px solid rgba(44,31,20,0.2);
+  padding: 14px 28px;
+  transition: var(--transition-fast);
+  display: flex; align-items: center; gap: 10px;
+}
+.social-link:hover { background: var(--espresso); color: var(--warm-white); }
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: var(--espresso);
+  padding: 100px 60px 60px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 80px;
+}
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--ivory);
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+.footer-brand-name span { color: var(--gold); }
+.footer-tagline {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--nude);
+  margin-bottom: 32px;
+}
+.footer-address {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 2;
+  color: rgba(226,206,187,0.6);
+}
+.footer-address a {
+  color: var(--gold);
+  text-decoration: none;
+}
+.footer-col h4 {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 14px; }
+.footer-col ul a {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(226,206,187,0.6);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+.footer-col ul a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid rgba(184,147,90,0.15);
+  padding-top: 40px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-copy {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: rgba(226,206,187,0.35);
+}
+.footer-map {
+  width: 100%; height: 200px;
+  background: linear-gradient(135deg, #3D2B1F 0%, #5C3D2E 50%, #8B6B4A 100%);
+  border: 1px solid rgba(184,147,90,0.15);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 60px;
+  position: relative;
+  overflow: hidden;
+}
+.footer-map::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    0deg, rgba(184,147,90,0.05) 0px, transparent 1px, transparent 40px
+  ),
+  repeating-linear-gradient(
+    90deg, rgba(184,147,90,0.05) 0px, transparent 1px, transparent 40px
+  );
+}
+.map-pin {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--gold);
+  text-align: center;
+}
+.map-pin p {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--nude-light);
+  margin-top: 12px;
+}
+
+/* ===================== FLOATING WHATSAPP ===================== */
+.floating-wa {
+  position: fixed;
+  bottom: 36px;
+  right: 36px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.wa-btn {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--espresso);
+  color: var(--warm-white);
+  text-decoration: none;
+  padding: 14px 24px 14px 18px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid rgba(184,147,90,0.3);
+  transition: var(--transition-fast);
+  box-shadow: 0 12px 40px rgba(44,31,20,0.3);
+}
+.wa-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--espresso); }
+.wa-circle {
+  width: 18px; height: 18px;
+  background: #25D366;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: waPulse 2s infinite;
+}
+@keyframes waPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(37,211,102,0); }
+}
+
+/* ===================== GOLD SHIMMER LINE ===================== */
+.shimmer-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-divider::after {
+  content: '';
+  position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.8), transparent);
+  animation: shimmerMove 3s infinite;
+}
+@keyframes shimmerMove {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 1100px) {
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .treatments-grid { grid-template-columns: 1fr 1fr; }
+  .treatment-card:nth-child(1) { grid-column: span 2; }
+  .pricing-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .reviews-header { flex-direction: column; align-items: flex-start; gap: 32px; }
+}
+@media (max-width: 768px) {
+  section { padding: 80px 24px; }
+  .nav { padding: 20px 24px; }
+  .nav.scrolled { padding: 16px 24px; }
+  .hero { grid-template-columns: 1fr; min-height: 100vh; }
+  .hero-left { padding: 120px 24px 60px; }
+  .hero-right { height: 40vh; }
+  .hero-number { font-size: 100px; top: 120px; right: 24px; }
+  .hero-scroll, .hero-phone { display: none; }
+  .founder { grid-template-columns: 1fr; }
+  .founder-visual { height: 60vh; }
+  .founder-content { padding: 60px 24px; }
+  .treatments-grid { grid-template-columns: 1fr; }
+  .treatment-card:nth-child(1) { grid-column: span 1; }
+  .treatments-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .why-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item:nth-child(3n+1) { grid-column: span 2; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .booking-cta { padding: 100px 24px; }
+  .cta-btns { flex-direction: column; align-items: center; }
+  .social-inner { flex-direction: column; gap: 32px; text-align: center; }
+  .social-links { flex-direction: column; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  .floating-wa { bottom: 20px; right: 16px; }
+  .gallery-filters { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor">
+  <div class="cursor-dot" id="cursorDot"></div>
+</div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WhatsApp Float -->
+<div class="floating-wa">
+  <a href="https://wa.me/32476417360?text=Hallo%20Larissa%2C%20ik%20wil%20graag%20meer%20info%20over%20een%20afspraak%20voor%20permanente%20make-up." class="wa-btn" target="_blank" rel="noopener">
+    <div class="wa-circle"></div>
+    BOEK NU!
+  </a>
+</div>
+
+<!-- Navigation -->
+<nav class="nav" id="mainNav">
+  <a href="#home" class="nav-logo">Elite <span>Studio</span></a>
+  <ul class="nav-links">
+    <li><a href="#nano">Nano Hairstrokes</a></li>
+    <li><a href="#treatments">Treatments</a></li>
+    <li><a href="#pricing">Prijzen</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://elite-studio.be/behandelingen/afspraak-boeken.html" class="nav-cta" target="_blank" rel="noopener">Boek Nu</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div class="menu-overlay" id="menuOverlay">
+  <ul class="menu-overlay-links">
+    <li><a href="#home" onclick="closeMenu()">Home</a></li>
+    <li><a href="#nano" onclick="closeMenu()">Nano Hairstrokes</a></li>
+    <li><a href="#treatments" onclick="closeMenu()">Powder Brows</a></li>
+    <li><a href="#treatments" onclick="closeMenu()">Eyeliner</a></li>
+    <li><a href="#treatments" onclick="closeMenu()">Frozen Lips</a></li>
+    <li><a href="#treatments" onclick="closeMenu()">Laser Correcties</a></li>
+    <li><a href="#pricing" onclick="closeMenu()">Prijzen</a></li>
+    <li><a href="#reviews" onclick="closeMenu()">Reviews</a></li>
+    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    <li><a href="https://elite-studio.be/behandelingen/afspraak-boeken.html" target="_blank" rel="noopener">Boek Nu →</a></li>
+  </ul>
+  <a href="tel:+32476417360" class="menu-phone">0476 41 73 60</a>
+</div>
+
+<!-- ======================== HERO ======================== -->
+<section class="hero" id="home">
+  <div class="hero-number">01</div>
+  <div class="hero-left">
+    <p class="hero-eyebrow reveal">Sint-Gillis-Waas · Oost-Vlaanderen</p>
+    <h1 class="hero-headline reveal">
+      Natural<br>
+      Permanent<br>
+      Makeup,<br>
+      <em>Elevated<br>To Art</em>
+    </h1>
+    <p class="hero-sub reveal">Subtle luxury. Refined beauty. Permanent makeup designed to enhance — never overpower.</p>
+    <div class="hero-btns reveal">
+      <a href="https://elite-studio.be/behandelingen/afspraak-boeken.html" class="btn-primary" target="_blank" rel="noopener">Boek Nu</a>
+      <a href="#founder" class="btn-ghost">Gratis Intake</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-label">Elite Permanente Make-up Studio</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+  <a href="tel:+32476417360" class="hero-phone">0476 41 73 60</a>
+</section>
+
+<div class="shimmer-divider"></div>
+
+<!-- ======================== FOUNDER ======================== -->
+<section class="founder" id="founder">
+  <div class="founder-visual">
+    <div class="founder-visual-overlay"></div>
+    <div class="founder-quote-visual">
+      <p>"Choose the elite<br>in permanent makeup."</p>
+    </div>
+  </div>
+  <div class="founder-content">
+    <p class="founder-eyebrow reveal">Meet The Artist</p>
+    <h2 class="founder-title reveal">Larissa,<br><em>The Expert</em></h2>
+    <p class="founder-subtitle reveal">Exclusief · Naturel · Precision</p>
+    <p class="founder-body reveal">Met meer dan 10 jaar ervaring als exclusief permanente make-up specialiste, heeft Larissa een unieke signatuurstijl ontwikkeld die schoonheid subtiel versterkt — nooit overstemt. Als enige nano hairstroke specialist in Oost-Vlaanderen combineert ze artistieke precisie met de zachtheid die elk gezicht verdient.</p>
+    <div class="founder-stats reveal">
+      <div class="stat">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Jaar Expertise</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4.9</div>
+        <div class="stat-label">Google Reviews</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">60+</div>
+        <div class="stat-label">Tevreden Klanten</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">#1</div>
+        <div class="stat-label">Nano Specialist OVL</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <a href="#treatments" class="btn-primary" style="border-color:var(--gold);background:var(--gold);color:var(--espresso);">Ontdek De Treatments</a>
+    </div>
+  </div>
+</section>
+
+<div class="shimmer-divider"></div>
+
+<!-- ======================== TREATMENTS ======================== -->
+<section class="treatments" id="treatments" style="padding-bottom:120px;">
+  <div class="treatments-header">
+    <div>
+      <p class="section-eyebrow reveal">Signature Treatments</p>
+      <h2 class="section-title reveal">The Art of<br><em>Refined Beauty</em></h2>
+    </div>
+    <p class="treatments-intro reveal">Elke behandeling is een zorgvuldig gecureerd ritueel, ontworpen om jouw unieke schoonheid te verfijnen — met technische precisie en een artistiek oog.</p>
+  </div>
+
+  <!-- TREATMENT DETAIL CARDS -->
+  <div class="tx-list" id="nano">
+
+    <!-- 1. NANO HAIRSTROKES -->
+    <div class="tx-card reveal" id="tx-nano">
+      <div class="tx-visual tc-1">
+        <div class="tx-vis-inner"></div>
+        <div class="tx-badge">Signature · Exclusief OVL</div>
+        <div class="tx-price-pill">€480</div>
+      </div>
+      <div class="tx-body">
+        <p class="tx-eyebrow">Brows · Hero Treatment</p>
+        <h3 class="tx-title">Nano Hairstrokes</h3>
+        <p class="tx-tagline">De meest naturelle wenkbrauw — niet te onderscheiden van echt haar.</p>
+        <div class="tx-divider"></div>
+        <p class="tx-what-label">Wat is het?</p>
+        <p class="tx-what">Nano Hairstrokes is een ultra-fijne techniek waarbij een speciaal PMU-apparaat met een nano-naald haarfijne streepjes pigment in de huid aanbrengt. Elk streepje bootst een individueel wenkbrauwhaartje na — zo realistisch dat zelfs van dichtbij niemand het verschil ziet met echte haren.</p>
+        <p class="tx-what-label">Hoe verloopt de behandeling?</p>
+        <div class="tx-steps">
+          <div class="tx-step">
+            <div class="tx-step-num">01</div>
+            <div class="tx-step-text"><strong>Intake & ontwerp</strong> — We bespreken jouw wenswenkbrauw. Larissa tekent een op maat ontwerp dat past bij jouw gezichtsvorm, haarkleur en stijl. Jij keurt het goed.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">02</div>
+            <div class="tx-step-text"><strong>Verdoving</strong> — Een verdovingscrème wordt aangebracht zodat de behandeling zo comfortabel mogelijk verloopt.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">03</div>
+            <div class="tx-step-text"><strong>Pigmentatie</strong> — Met een nano-naald worden één voor één haarfijne streken aangebracht. Dit duurt gemiddeld 90–120 minuten.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">04</div>
+            <div class="tx-step-text"><strong>Touchup na 6–8 weken</strong> — Inbegrepen in de prijs. De huid heelt, pigment zet zich, en we verfijnen het eindresultaat tot perfectie.</div>
+          </div>
+        </div>
+        <div class="tx-info-row">
+          <div class="tx-info-item"><span class="tx-info-label">Duur</span><span class="tx-info-val">± 2 uur</span></div>
+          <div class="tx-info-item"><span class="tx-info-label">Resultaat</span><span class="tx-info-val">1–2 jaar</span></div>
+          <div class="tx-info-item"><span class="tx-info-label">Herstel</span><span class="tx-info-val">7–10 dagen</span></div>
+          <div class="tx-info-item"><span class="tx-info-label">Pijn</span><span class="tx-info-val">Minimaal</span></div>
+        </div>
+        <div class="tx-ideal">
+          <span class="tx-ideal-label">Ideaal voor:</span> Dunne of schaarse wenkbrauwen · Alopecia · Wie een 100% naturelle look wenst · Geen dagelijkse make-up meer
+        </div>
+        <a href="https://elite-studio.be/behandelingen/afspraak-boeken.html" class="tx-cta" target="_blank" rel="noopener">Boek Nano Hairstrokes</a>
+      </div>
+    </div>
+
+    <!-- 2. COMBO BROWS -->
+    <div class="tx-card tx-card-alt reveal">
+      <div class="tx-visual tc-2">
+        <div class="tx-vis-inner"></div>
+        <div class="tx-price-pill">€440</div>
+      </div>
+      <div class="tx-body">
+        <p class="tx-eyebrow">Brows · Combinatie</p>
+        <h3 class="tx-title">Combo Nano<br>+ Powder Brows</h3>
+        <p class="tx-tagline">Textuur én diepte — het allerbeste van twee werelden in één behandeling.</p>
+        <div class="tx-divider"></div>
+        <p class="tx-what-label">Wat is het?</p>
+        <p class="tx-what">De Combo Brow combineert twee technieken: aan het begin van de wenkbrauw worden nano hairstrokes gezet voor een naturelle haarstructuur, terwijl het midden en de staart worden afgewerkt met de powder-techniek voor extra diepte en volume. Het resultaat? Wenkbrauwen die eruitzien alsof je ze perfect hebt opgemaakt — maar zonder dagelijkse moeite.</p>
+        <p class="tx-what-label">Hoe verloopt de behandeling?</p>
+        <div class="tx-steps">
+          <div class="tx-step">
+            <div class="tx-step-num">01</div>
+            <div class="tx-step-text"><strong>Intake & ontwerp</strong> — Larissa analyseert jouw wenkbrauwen en gezichtsvorm en tekent het perfecte ontwerp op maat.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">02</div>
+            <div class="tx-step-text"><strong>Verdoving</strong> — Verdovingscrème zorgt voor maximaal comfort gedurende de volledige behandeling.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">03</div>
+            <div class="tx-step-text"><strong>Nano streken aan de kop</strong> — De haarstreken worden haarfijn aangebracht in de startzone van de wenkbrauw.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">04</div>
+            <div class="tx-step-text"><strong>Powder effect in de staart</strong> — De rest van de wenkbrauw krijgt een zacht gepowderd kleurverloop voor body en definitie.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">05</div>
+            <div class="tx-step-text"><strong>Touchup na 6–8 weken</strong> — Inbegrepen. We verfijnen kleur, vorm en dichtheid tot het perfecte eindresultaat.</div>
+          </div>
+        </div>
+        <div class="tx-info-row">
+          <div class="tx-info-item"><span class="tx-info-label">Duur</span><span class="tx-info-val">± 2,5 uur</span></div>
+          <div class="tx-info-item"><span class="tx-info-label">Resultaat</span><span class="tx-info-val">1–2 jaar</span></div>
+          <div class="tx-info-item"><span class="tx-info-label">Herstel</span><span class="tx-info-val">7–10 dagen</span></div>
+          <div class="tx-info-item"><span class="tx-info-label">Pijn</span><span class="tx-info-val">Minimaal</span></div>
+        </div>
+        <div class="tx-ideal">
+          <span class="tx-ideal-label">Ideaal voor:</span> Wie meer volume en definitie wil · Combinatie van naturel + gedefinieerd · Elke huidtype
+        </div>
+        <a href="https://elite-studio.be/behandelingen/afspraak-boeken.html" class="tx-cta" target="_blank" rel="noopener">Boek Combo Brows</a>
+      </div>
+    </div>
+
+    <!-- 3. POWDER BROWS -->
+    <div class="tx-card reveal">
+      <div class="tx-visual tc-3">
+        <div class="tx-vis-inner"></div>
+        <div class="tx-price-pill">€400</div>
+      </div>
+      <div class="tx-body">
+        <p class="tx-eyebrow">Brows · Classic</p>
+        <h3 class="tx-title">Powder Brows</h3>
+        <p class="tx-tagline">Een zacht gepowderd make-up effect — vol, gedefinieerd en tijdloos elegant.</p>
+        <div class="tx-divider"></div>
+        <p class="tx-what-label">Wat is het?</p>
+        <p class="tx-what">Powder Brows creëren het effect van lichtjes opgemaakt, gepowderde wenkbrauwen. In plaats van haarstreken wordt pigment in kleine stipjes aangebracht (de shading-techniek), waardoor een zacht, egaal kleurverloop ontstaat — vergelijkbaar met het gebruik van een wenkbrauwpoeder of -pomade. Het resultaat is gedefinieerd maar nooit overdreven.</p>
+        <p class="tx-what-label">Hoe verloopt de behandeling?</p>
+        <div class="tx-steps">
+          <div class="tx-step">
+            <div class="tx-step-num">01</div>
+            <div class="tx-step-text"><strong>Intake & vormontwerp</strong> — Vorm, boog en dikte worden zorgvuldig bepaald op basis van jouw gezicht. Jij keurt het ontwerp goed.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">02</div>
+            <div class="tx-step-text"><strong>Verdoving</strong> — Verdovingscrème wordt aangebracht voor een comfortabele en ontspannen behandeling.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">03</div>
+            <div class="tx-step-text"><strong>Shading techniek</strong> — Met een PMU-apparaat wordt pigment in een zachte gradient aangebracht. Lichter aan de kop, voller naar de staart.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">04</div>
+            <div class="tx-step-text"><strong>Touchup na 6–8 weken</strong> — Inbegrepen. Kleur en vorm worden verfijnd na de genezingsperiode.</div>
+          </div>
+        </div>
+        <div class="tx-info-row">
+          <div class="tx-info-item"><span class="tx-info-label">Duur</span><span class="tx-info-val">± 2 uur</span></div>
+          <div class="tx-info-item"><span class="tx-info-label">Resultaat</span><span class="tx-info-val">1–3 jaar</span></div>
+          <div class="tx-info-item"><span class="tx-info-label">Herstel</span><span class="tx-info-val">5–7 dagen</span></div>
+          <div class="tx-info-item"><span class="tx-info-label">Pijn</span><span class="tx-info-val">Minimaal</span></div>
+        </div>
+        <div class="tx-ideal">
+          <span class="tx-ideal-label">Ideaal voor:</span> Vette of gemengde huid · Wie een gedefinieerde look wil · Dagelijks wenkbrauwmake-up sparen · Volle wenkbrauwen
+        </div>
+        <a href="https://elite-studio.be/behandelingen/afspraak-boeken.html" class="tx-cta" target="_blank" rel="noopener">Boek Powder Brows</a>
+      </div>
+    </div>
+
+    <!-- 4. EYELINER -->
+    <div class="tx-card tx-card-dark reveal">
+      <div class="tx-visual tc-4">
+        <div class="tx-vis-inner"></div>
+        <div class="tx-price-pill">v.a. €190</div>
+      </div>
+      <div class="tx-body tx-body-dark">
+        <p class="tx-eyebrow" style="color:var(--gold);">Eyes · PMU</p>
+        <h3 class="tx-title" style="color:var(--ivory);">Eyeliner PMU</h3>
+        <p class="tx-tagline" style="color:var(--nude-light);">Elke ochtend perfect opgemaakt — zonder te tekenen, smeren of overstrekken.</p>
+        <div class="tx-divider" style="background:rgba(184,147,90,0.3);"></div>
+        <p class="tx-what-label" style="color:var(--gold);">Wat is het?</p>
+        <p class="tx-what" style="color:var(--nude-light);">Permanente eyeliner brengt een fijne lijn pigment aan langs de lash line — de haarinplant van je wimpers. Dit kan subtiel zijn (een dunne lijn die wimpers voller laat lijken) of dramatischer (een klassieke eyeliner-look). Het resultaat is altijd perfect symmetrisch, waterproof en slaap- en sportbestendig.</p>
+        <p class="tx-what-label" style="color:var(--gold);">Hoe verloopt de behandeling?</p>
+        <div class="tx-steps">
+          <div class="tx-step">
+            <div class="tx-step-num" style="color:var(--gold);border-color:rgba(184,147,90,0.3);">01</div>
+            <div class="tx-step-text" style="color:var(--nude-light);"><strong style="color:var(--ivory);">Intake & lijnontwerp</strong> — We bepalen samen de dikte, stijl (lash line, klassiek, cat eye) en intensiteit van jouw eyeliner.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num" style="color:var(--gold);border-color:rgba(184,147,90,0.3);">02</div>
+            <div class="tx-step-text" style="color:var(--nude-light);"><strong style="color:var(--ivory);">Verdoving</strong> — De ooglidzone wordt zorgvuldig verdoofd. Ogen kunnen wat tranen — dit is volledig normaal.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num" style="color:var(--gold);border-color:rgba(184,147,90,0.3);">03</div>
+            <div class="tx-step-text" style="color:var(--nude-light);"><strong style="color:var(--ivory);">Pigmentatie langs de lash line</strong> — Met een fijne naald wordt pigment laag per laag aangebracht voor een scherpe, precieze lijn.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num" style="color:var(--gold);border-color:rgba(184,147,90,0.3);">04</div>
+            <div class="tx-step-text" style="color:var(--nude-light);"><strong style="color:var(--ivory);">Nazorg & touchup</strong> — Ogen kunnen licht gezwollen zijn de eerste dag. Na genezing eventueel een touchup voor extra scherpte.</div>
+          </div>
+        </div>
+        <div class="tx-info-row">
+          <div class="tx-info-item"><span class="tx-info-label" style="color:var(--nude);">Duur</span><span class="tx-info-val" style="color:var(--ivory);">± 1,5 uur</span></div>
+          <div class="tx-info-item"><span class="tx-info-label" style="color:var(--nude);">Resultaat</span><span class="tx-info-val" style="color:var(--ivory);">1–3 jaar</span></div>
+          <div class="tx-info-item"><span class="tx-info-label" style="color:var(--nude);">Herstel</span><span class="tx-info-val" style="color:var(--ivory);">3–5 dagen</span></div>
+          <div class="tx-info-item"><span class="tx-info-label" style="color:var(--nude);">Pijn</span><span class="tx-info-val" style="color:var(--ivory);">Zacht</span></div>
+        </div>
+        <div class="tx-ideal" style="background:rgba(184,147,90,0.1);border-color:rgba(184,147,90,0.25);color:var(--nude-light);">
+          <span class="tx-ideal-label" style="color:var(--gold);">Ideaal voor:</span> Wie dagelijks eyeliner draagt · Contactlensdragers · Allergie voor make-up · Actieve levensstijl
+        </div>
+        <a href="https://elite-studio.be/behandelingen/afspraak-boeken.html" class="tx-cta tx-cta-gold" target="_blank" rel="noopener">Boek Eyeliner PMU</a>
+      </div>
+    </div>
+
+    <!-- 5. FROZEN LIPS -->
+    <div class="tx-card tx-card-alt reveal">
+      <div class="tx-visual tc-5">
+        <div class="tx-vis-inner"></div>
+        <div class="tx-price-pill">€400</div>
+      </div>
+      <div class="tx-body">
+        <p class="tx-eyebrow">Lips · Signature</p>
+        <h3 class="tx-title">Frozen Lips</h3>
+        <p class="tx-tagline">Prachtig gedefinieerde lippen met een zacht kleurverloop — altijd, zonder lippenstift.</p>
+        <div class="tx-divider"></div>
+        <p class="tx-what-label">Wat is het?</p>
+        <p class="tx-what">Frozen Lips is een geavanceerde lippenbehandeling waarbij zowel de contour als de vulling van de lippen worden gepigmenteerd. De naam verwijst naar het "bevroren" naturelle effect: de kleur ziet eruit alsof je een chique nude lippenstift draagt die nooit uitloopt, vervaagt of afgaat. Het resultaat is volle, gedefinieerde lippen met een zacht kleurverloop van buitenaf naar het midden.</p>
+        <p class="tx-what-label">Hoe verloopt de behandeling?</p>
+        <div class="tx-steps">
+          <div class="tx-step">
+            <div class="tx-step-num">01</div>
+            <div class="tx-step-text"><strong>Kleur- en vormkeuze</strong> — We kiezen samen een kleur die perfect bij jouw huid- en haartint past. Subtiel roze, nude, berry — volledig op maat.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">02</div>
+            <div class="tx-step-text"><strong>Verdoving</strong> — De lippenzone wordt verdoofd met crème én infiltratie voor maximale pijnvrijheid.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">03</div>
+            <div class="tx-step-text"><strong>Contour aanbrengen</strong> — De lipcontour wordt haarscherp getekend voor een perfecte lipvorm die de lippen optisch voller maakt.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">04</div>
+            <div class="tx-step-text"><strong>Vulling met gradient</strong> — De binnenzijde van de lippen wordt ingekleurd met een licht kleurverloop (donkerder rand, lichter midden) voor een driedimensionaal effect.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">05</div>
+            <div class="tx-step-text"><strong>Genezing & touchup</strong> — Lippen schilferen licht af de eerste week. Na genezing ziet u het werkelijke, zachte eindresultaat. Touchup na 6–8 weken indien gewenst.</div>
+          </div>
+        </div>
+        <div class="tx-info-row">
+          <div class="tx-info-item"><span class="tx-info-label">Duur</span><span class="tx-info-val">± 2 uur</span></div>
+          <div class="tx-info-item"><span class="tx-info-label">Resultaat</span><span class="tx-info-val">1–2 jaar</span></div>
+          <div class="tx-info-item"><span class="tx-info-label">Herstel</span><span class="tx-info-val">5–10 dagen</span></div>
+          <div class="tx-info-item"><span class="tx-info-label">Pijn</span><span class="tx-info-val">Minimaal</span></div>
+        </div>
+        <div class="tx-ideal">
+          <span class="tx-ideal-label">Ideaal voor:</span> Dunne of asymmetrische lippen · Wie lippenstift haat maar mooie lippen wil · Onregelmatige lipcontour · Anti-aging lipbehandeling
+        </div>
+        <a href="https://elite-studio.be/behandelingen/afspraak-boeken.html" class="tx-cta" target="_blank" rel="noopener">Boek Frozen Lips</a>
+      </div>
+    </div>
+
+    <!-- 6. LASER CORRECTIES -->
+    <div class="tx-card reveal">
+      <div class="tx-visual tc-6">
+        <div class="tx-vis-inner"></div>
+        <div class="tx-price-pill">v.a. €75</div>
+      </div>
+      <div class="tx-body">
+        <p class="tx-eyebrow">Correctie · Verwijdering</p>
+        <h3 class="tx-title">Laser PMU<br>Correcties</h3>
+        <p class="tx-tagline">Een veilige, effectieve manier om ongewenste PMU te verwijderen of te corrigeren.</p>
+        <div class="tx-divider"></div>
+        <p class="tx-what-label">Wat is het?</p>
+        <p class="tx-what">Laserverwijdering van permanente make-up werkt door geconcentreerde lichtpulsen op de huid te richten. Deze lichtpulsen breken de pigmentdeeltjes in de huid op in kleinere fragmenten, die vervolgens door het lichaam worden afgebroken en afgevoerd. Afhankelijk van de intensiteit en kleur van het pigment zijn meerdere sessies nodig voor een volledig resultaat.</p>
+        <p class="tx-what-label">Hoe verloopt de behandeling?</p>
+        <div class="tx-steps">
+          <div class="tx-step">
+            <div class="tx-step-num">01</div>
+            <div class="tx-step-text"><strong>Intake & evaluatie</strong> — We beoordelen de diepte, kleur en conditie van de bestaande PMU en bespreken het verwachte aantal sessies en resultaat.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">02</div>
+            <div class="tx-step-text"><strong>Verdoving</strong> — De zone wordt verdoofd voor optimaal comfort. U krijgt beschermende brillen om uw ogen te beschermen.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">03</div>
+            <div class="tx-step-text"><strong>Laserbehandeling</strong> — De laser wordt nauwkeurig over de PMU-zone geleid. U voelt een lichte warmte of een elastiekje-gevoel. De sessie duurt 15–30 minuten.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">04</div>
+            <div class="tx-step-text"><strong>Herstel tussen sessies</strong> — De huid heeft 6–8 weken nodig om te herstellen en het pigment verder af te breken. Daarna kan de volgende sessie plaatsvinden.</div>
+          </div>
+          <div class="tx-step">
+            <div class="tx-step-num">05</div>
+            <div class="tx-step-text"><strong>Nieuwe start</strong> — Na voldoende verwijdering kan eventueel nieuwe, betere PMU worden aangebracht op een schone huid.</div>
+          </div>
+        </div>
+        <div class="tx-info-row">
+          <div class="tx-info-item"><span class="tx-info-label">Per sessie</span><span class="tx-info-val">± 30 min</span></div>
+          <div class="tx-info-item"><span class="tx-info-label">Sessies</span><span class="tx-info-val">3–8 stuks</span></div>
+          <div class="tx-info-item"><span class="tx-info-label">Herstel</span><span class="tx-info-val">6–8 weken</span></div>
+          <div class="tx-info-item"><span class="tx-info-label">Pijn</span><span class="tx-info-val">Zacht</span></div>
+        </div>
+        <div class="tx-ideal">
+          <span class="tx-ideal-label">Ideaal voor:</span> Oude of vervaagde PMU · Verkeerde kleur of vorm · Voorbereiding voor nieuwe PMU · Microblading correctie
+        </div>
+        <a href="https://elite-studio.be/behandelingen/afspraak-boeken.html" class="tx-cta" target="_blank" rel="noopener">Boek Laser Consultatie</a>
+      </div>
+    </div>
+
+  </div><!-- end tx-list -->
+</section>
+
+<!-- ======================== WHY ELITE ======================== -->
+<section class="why" id="why">
+  <p class="section-eyebrow reveal">Why Elite Studio</p>
+  <h2 class="section-title reveal">The Difference<br><em>Is In The Details</em></h2>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">01</div>
+      <h3 class="why-title">100% Naturele Resultaten</h3>
+      <p class="why-body">Elke behandeling wordt zorgvuldig afgestemd op jouw gelaatstrekken, huidskleur en persoonlijke stijl. Nooit overdreven — altijd authentiek mooi.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">02</div>
+      <h3 class="why-title">Pijnvrije Technieken</h3>
+      <p class="why-body">Geavanceerde verdovingsmethoden en de zachte aanpak van Larissa zorgen voor een serene, comfortabele ervaring van begin tot einde.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">03</div>
+      <h3 class="why-title">10+ Jaar Expertise</h3>
+      <p class="why-body">Een decennium van artistieke verfijning, bijscholing bij de beste trainers ter wereld en honderden tevreden klanten spreken voor zich.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">04</div>
+      <h3 class="why-title">Exclusieve Nano Techniek</h3>
+      <p class="why-body">Als enige nano hairstroke specialist in Oost-Vlaanderen biedt Elite Studio een techniek die elders simpelweg niet verkrijgbaar is in de regio.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">05</div>
+      <h3 class="why-title">Persoonlijk Maatwerk</h3>
+      <p class="why-body">Elke klant krijgt een uitgebreide intakeconsultatie. We luisteren, analyseren en ontwerpen een look die precies bij jou past.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">06</div>
+      <h3 class="why-title">Premium Pigmenten</h3>
+      <p class="why-body">Enkel de hoogste kwaliteit PMU-pigmenten, gekozen vanwege hun veiligheid, duurzaamheid en het prachtige, nuancerijke kleurresultaat.</p>
+    </div>
+  </div>
+</section>
+
+<div class="shimmer-divider"></div>
+
+<!-- ======================== GALLERY ======================== -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header">
+    <p class="section-eyebrow reveal">Portfolio</p>
+    <h2 class="section-title reveal">Before &<br><em>After</em></h2>
+    <div class="gallery-filters reveal">
+      <button class="filter-btn active">Alles</button>
+      <button class="filter-btn">Brows</button>
+      <button class="filter-btn">Lips</button>
+      <button class="filter-btn">Eyeliner</button>
+      <button class="filter-btn">Correcties</button>
+    </div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <div class="gallery-visual">
+        <div class="gallery-bg gb-1"></div>
+        <div class="gallery-hover-info"><p>Nano Hairstrokes</p><span>Natural Result</span></div>
+      </div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-visual">
+        <div class="gallery-bg gb-2"></div>
+        <div class="gallery-hover-info"><p>Powder Brows</p><span>Soft & Fluffy</span></div>
+      </div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-visual">
+        <div class="gallery-bg gb-3"></div>
+        <div class="gallery-hover-info"><p>Frozen Lips</p><span>Defined & Natural</span></div>
+      </div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-visual">
+        <div class="gallery-bg gb-4"></div>
+        <div class="gallery-hover-info"><p>Combo Brows</p><span>Best of Both</span></div>
+      </div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-visual">
+        <div class="gallery-bg gb-5"></div>
+        <div class="gallery-hover-info"><p>Eyeliner PMU</p><span>Dramatic & Precise</span></div>
+      </div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-visual">
+        <div class="gallery-bg gb-6"></div>
+        <div class="gallery-hover-info"><p>Laser Correctie</p><span>Fresh Start</span></div>
+      </div>
+    </div>
+    <div class="gallery-item reveal">
+      <div class="gallery-visual">
+        <div class="gallery-bg gb-7"></div>
+        <div class="gallery-hover-info"><p>Nano Hairstrokes</p><span>Signature Look</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== PRICING ======================== -->
+<section class="pricing" id="pricing">
+  <p class="section-eyebrow reveal">Investment In You</p>
+  <h2 class="section-title reveal">Pricing &<br><em>Treatments</em></h2>
+  <div class="pricing-grid">
+    <div class="price-card price-featured reveal">
+      <p class="price-cat">★ Signature Brows</p>
+      <div class="price-item">
+        <div>
+          <div class="price-name">Nano Hairstrokes</div>
+          <div class="price-note">Incl. touchup na 6-8 weken</div>
+        </div>
+        <div class="price-value">€480</div>
+      </div>
+      <div class="price-item">
+        <div>
+          <div class="price-name">Combo Brows</div>
+          <div class="price-note">Nano + Powder combinatie</div>
+        </div>
+        <div class="price-value">€440</div>
+      </div>
+      <div class="price-item">
+        <div>
+          <div class="price-name">Powder Brows</div>
+          <div class="price-note">Zacht gepowderd effect</div>
+        </div>
+        <div class="price-value">€400</div>
+      </div>
+    </div>
+    <div class="price-card reveal">
+      <p class="price-cat">Eyes</p>
+      <div class="price-item">
+        <div>
+          <div class="price-name">Eyeliner PMU</div>
+          <div class="price-note">Upper / lower / full</div>
+        </div>
+        <div class="price-value">v.a. €190</div>
+      </div>
+    </div>
+    <div class="price-card reveal">
+      <p class="price-cat">Lips</p>
+      <div class="price-item">
+        <div>
+          <div class="price-name">Frozen Lips</div>
+          <div class="price-note">Kleur + contourdefinitie</div>
+        </div>
+        <div class="price-value">€400</div>
+      </div>
+    </div>
+    <div class="price-card reveal">
+      <p class="price-cat">Laser Correctie</p>
+      <div class="price-item">
+        <div>
+          <div class="price-name">PMU Verwijdering</div>
+          <div class="price-note">Per sessie, naargelang omvang</div>
+        </div>
+        <div class="price-value">v.a. €75</div>
+      </div>
+    </div>
+  </div>
+  <p style="font-family:var(--font-body);font-size:12px;font-weight:300;color:var(--nude);margin-top:32px;letter-spacing:0.1em;">Prijzen inclusief intake en eventuele touchup. Gratis intakeconsultatie beschikbaar — geen verplichtingen.</p>
+</section>
+
+<div class="shimmer-divider" style="background:linear-gradient(to right,transparent,rgba(184,147,90,0.3),rgba(184,147,90,0.3),transparent);"></div>
+
+<!-- ======================== REVIEWS ======================== -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header">
+    <div>
+      <p class="section-eyebrow reveal">Verified Reviews</p>
+      <h2 class="section-title reveal">What Our Clients<br><em>Experience</em></h2>
+    </div>
+    <div class="reviews-rating reveal">
+      <div class="rating-num">4.9</div>
+      <div class="rating-stars">
+        <div class="stars">★★★★★</div>
+        <div class="rating-count">60+ Google Reviews</div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-slider">
+    <div class="reviews-track">
+      <!-- Reviews duplicated for infinite scroll -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"De meest naturele PMU in België. Mijn wenkbrauwen zien er absoluut prachtig uit — alsof ik zo geboren ben."</p>
+        <p class="review-author">Marijke Rouffa</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Larissa heeft echt artistieke handen. Ik was nerveus voor mijn eerste behandeling, maar het resultaat overtrof al mijn verwachtingen."</p>
+        <p class="review-author">Pascale Smet</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Eindelijk geen ochtendmake-up meer nodig. De nano hairstrokes zijn zo ongelooflijk echt — iedereen denkt dat het mijn echte haar is."</p>
+        <p class="review-author">Wendy Roels</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Een luxe-ervaring van begin tot einde. Larissa luistert écht naar wat je wil en levert precies dat. Absolute aanrader!"</p>
+        <p class="review-author">Elly Moens</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"De studio is elegant, de sfeer is rustgevend en het resultaat is magistraal. Ik kom zeker terug voor mijn lippen."</p>
+        <p class="review-author">Nathalie V.</p>
+      </div>
+      <!-- Duplicates for infinite loop -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"De meest naturele PMU in België. Mijn wenkbrauwen zien er absoluut prachtig uit — alsof ik zo geboren ben."</p>
+        <p class="review-author">Marijke Rouffa</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Larissa heeft echt artistieke handen. Ik was nerveus voor mijn eerste behandeling, maar het resultaat overtrof al mijn verwachtingen."</p>
+        <p class="review-author">Pascale Smet</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Eindelijk geen ochtendmake-up meer nodig. De nano hairstrokes zijn zo ongelooflijk echt — iedereen denkt dat het mijn echte haar is."</p>
+        <p class="review-author">Wendy Roels</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Een luxe-ervaring van begin tot einde. Larissa luistert écht naar wat je wil en levert precies dat. Absolute aanrader!"</p>
+        <p class="review-author">Elly Moens</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"De studio is elegant, de sfeer is rustgevend en het resultaat is magistraal. Ik kom zeker terug voor mijn lippen."</p>
+        <p class="review-author">Nathalie V.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== BOOKING CTA ======================== -->
+<section class="booking-cta">
+  <p class="cta-eyebrow reveal">Your Transformation Awaits</p>
+  <h2 class="cta-headline reveal">Wake Up<br><em>Beautiful</em><br>Every Day</h2>
+  <p class="cta-sub reveal">Meer dan een behandeling — een investering in jouw zelfvertrouwen, elke dag opnieuw.</p>
+  <div class="cta-btns reveal">
+    <a href="https://elite-studio.be/behandelingen/afspraak-boeken.html" class="btn-gold" target="_blank" rel="noopener">Online Afspraak Boeken</a>
+    <a href="https://wa.me/32476417360?text=Hallo%20Larissa%2C%20ik%20wil%20graag%20meer%20info%20over%20een%20afspraak%20voor%20permanente%20make-up." class="btn-wa" target="_blank" rel="noopener">
+      <span class="wa-icon">●</span> WhatsApp Larissa
+    </a>
+  </div>
+</section>
+
+<!-- ======================== SOCIAL ======================== -->
+<section class="social" id="social">
+  <div class="social-inner">
+    <div class="social-text">
+      <h3>Follow Our Work</h3>
+      <p>Dagelijkse inspiratie & behind-the-scenes</p>
+    </div>
+    <div class="social-handle">@elite_pmu_studio</div>
+    <div class="social-links">
+      <a href="https://www.instagram.com/elite_pmu_studio/" class="social-link" target="_blank" rel="noopener">
+        Instagram →
+      </a>
+      <a href="https://www.facebook.com/elitepermanentemakeupstudio" class="social-link" target="_blank" rel="noopener">
+        Facebook →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== FOOTER ======================== -->
+<footer id="contact">
+  <div class="footer-map">
+    <div class="map-pin" style="position:relative;z-index:1;">
+      ◈
+      <p>Buitenstraat 134B · Sint-Gillis-Waas</p>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div>
+      <p class="footer-brand-name">Elite <span>Studio</span></p>
+      <p class="footer-tagline">Permanente Make-up · Elevated To Art</p>
+      <div class="footer-address">
+        Buitenstraat 134B<br>
+        9170 Sint-Gillis-Waas<br><br>
+        <a href="tel:+32476417360">0476 41 73 60</a><br><br>
+        <a href="https://www.instagram.com/elite_pmu_studio/" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp;
+        <a href="https://www.facebook.com/elitepermanentemakeupstudio" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Treatments</h4>
+      <ul>
+        <li><a href="#nano">Nano Hairstrokes</a></li>
+        <li><a href="#treatments">Combo Brows</a></li>
+        <li><a href="#treatments">Powder Brows</a></li>
+        <li><a href="#treatments">Eyeliner PMU</a></li>
+        <li><a href="#treatments">Frozen Lips</a></li>
+        <li><a href="#treatments">Laser Correcties</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Studio</h4>
+      <ul>
+        <li><a href="#founder">Over Larissa</a></li>
+        <li><a href="#why">Waarom Elite</a></li>
+        <li><a href="#gallery">Portfolio</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#pricing">Prijzen</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Boek Nu</h4>
+      <ul>
+        <li><a href="https://elite-studio.be/behandelingen/afspraak-boeken.html" target="_blank" rel="noopener">Online Boeken</a></li>
+        <li><a href="https://wa.me/32476417360?text=Hallo%20Larissa%2C%20ik%20wil%20graag%20meer%20info%20over%20een%20afspraak%20voor%20permanente%20make-up." target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="tel:+32476417360">Bel Ons</a></li>
+        <li><a href="#founder">Gratis Intake</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Elite Permanente Make-up Studio · Sint-Gillis-Waas · Alle rechten voorbehouden</p>
+    <p class="footer-copy" style="font-style:italic;font-family:'Cormorant Garamond',serif;">Natural Permanent Makeup, Elevated To Art</p>
+  </div>
+</footer>
+
+<script>
+// ===================== CURSOR =====================
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  dot.style.left = mouseX + 'px';
+  dot.style.top = mouseY + 'px';
+});
+function animateRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  ring.style.left = ringX + 'px';
+  ring.style.top = ringY + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .treatment-card, .gallery-item, .why-card').forEach(el => {
+  el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
+  el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+});
+
+// ===================== NAVBAR =====================
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ===================== HAMBURGER =====================
+const hamburger = document.getElementById('hamburger');
+const overlay = document.getElementById('menuOverlay');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  overlay.classList.toggle('open');
+  document.body.style.overflow = overlay.classList.contains('open') ? 'hidden' : '';
+});
+function closeMenu() {
+  hamburger.classList.remove('open');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ===================== SCROLL REVEAL =====================
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), 0);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// ===================== GALLERY FILTERS =====================
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// ===================== STAGGERED HERO REVEAL =====================
+window.addEventListener('load', () => {
+  const heroEls = document.querySelectorAll('.hero .reveal');
+  heroEls.forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 300 + i * 180);
+  });
+});
+
+// ===================== PARALLAX =====================
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const heroNumber = document.querySelector('.hero-number');
+  if (heroNumber) heroNumber.style.transform = `translateY(${scrollY * 0.3}px)`;
+  const founderVisual = document.querySelector('.founder-visual');
+  if (founderVisual) {
+    const rect = founderVisual.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+      founderVisual.style.backgroundPosition = `50% ${progress * 30}%`;
+    }
+  }
+});
+</script>
+</body>
+</html>
